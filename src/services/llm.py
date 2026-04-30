@@ -23,8 +23,11 @@ naturally in everyday situations.
 
 Rules:
 - Output ONLY valid JSON. No markdown fences, no preamble, no commentary.
-- If the input is not a recognizable English word or phrase, return: \
-{"error": "not_recognized"}
+- Accept single words, phrasal verbs (e.g. "give up"), idioms (e.g. "kick the bucket"), \
+collocations (e.g. "at the helm of"), and informal/abbreviated phrases (e.g. "helm of smth"). \
+Interpret the user's intent generously — if you can figure out what they mean, explain it.
+- Only return {"error": "not_recognized"} if the input is truly gibberish or not \
+related to any English word or expression.
 - Keep every field concise. No filler words.\
 """
 
