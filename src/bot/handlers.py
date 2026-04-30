@@ -35,17 +35,8 @@ WELCOME_TEXT = (
 )
 
 
-def _get_repo(message: Message) -> Repository:
-    return message.bot["repo"]  # type: ignore[index,return-value]
-
-
-def _get_llm(message: Message) -> LLMService:
-    return message.bot["llm"]  # type: ignore[index,return-value]
-
-
 @router.message(CommandStart())
-async def cmd_start(message: Message) -> None:
-    repo = _get_repo(message)
+async def cmd_start(message: Message, repo: Repository) -> None:
     user = message.from_user
     if not user:
         return
@@ -65,8 +56,7 @@ async def cmd_help(message: Message) -> None:
 
 
 @router.message(Command("timezone"))
-async def cmd_timezone(message: Message) -> None:
-    repo = _get_repo(message)
+async def cmd_timezone(message: Message, repo: Repository) -> None:
     user = message.from_user
     if not user:
         return
@@ -91,8 +81,7 @@ async def cmd_timezone(message: Message) -> None:
 
 
 @router.message(Command("today"))
-async def cmd_today(message: Message) -> None:
-    repo = _get_repo(message)
+async def cmd_today(message: Message, repo: Repository) -> None:
     user = message.from_user
     if not user:
         return
@@ -121,9 +110,7 @@ async def cmd_today(message: Message) -> None:
 
 
 @router.message(F.text)
-async def handle_word(message: Message) -> None:
-    repo = _get_repo(message)
-    llm = _get_llm(message)
+async def handle_word(message: Message, repo: Repository, llm: LLMService) -> None:
     user = message.from_user
     if not user:
         return

@@ -43,11 +43,10 @@ async def main() -> None:
     llm = LLMService()
 
     bot = Bot(token=settings.bot_token)
-    # Store services on the bot so handlers can access them
-    bot["repo"] = repo
-    bot["llm"] = llm
 
     dp = Dispatcher()
+    dp["repo"] = repo
+    dp["llm"] = llm
     dp.include_router(router)
 
     scheduler = create_scheduler(bot, repo)
